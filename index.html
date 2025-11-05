@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Lightweight STL model viewer and inspector" />
+    <meta name="theme-color" content="#1f2937" />
+    <title>STL Viewer</title>
+  </head>
+  <body class="dark:bg-gray-900 bg-white">
+    <div id="app">
+      <!-- Main canvas container -->
+      <div id="canvas-container"></div>
+
+      <!-- Drop zone overlay -->
+      <div id="drop-zone" class="absolute inset-0 pointer-events-none border-4 border-dashed border-gray-600 transition-colors"></div>
+
+      <!-- Top toolbar -->
+      <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-4 z-10">
+        <div class="panel px-4 py-3">
+          <h1 class="text-xl font-bold">STL Viewer</h1>
+        </div>
+
+        <div class="panel px-4 py-3 flex items-center gap-2">
+          <button id="upload-btn" class="btn">Upload STL</button>
+          <input type="file" id="file-input" accept=".stl" class="hidden" />
+          <button id="screenshot-btn" class="btn-secondary">Screenshot</button>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div id="progress-container" class="absolute top-24 left-1/2 transform -translate-x-1/2 w-96 panel px-4 py-3 hidden z-20">
+        <div class="text-sm mb-2">Loading STL...</div>
+        <div class="w-full bg-gray-700 rounded-full h-2">
+          <div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Left sidebar - View controls -->
+      <div class="absolute left-4 top-32 panel px-4 py-3 space-y-2 z-10">
+        <div class="text-sm font-semibold mb-2">View</div>
+        <button id="wireframe-toggle" class="btn-secondary w-full">Wireframe</button>
+        <button id="grid-toggle" class="btn-secondary w-full">Grid</button>
+        <button id="axes-toggle" class="btn-secondary w-full">Axes</button>
+        <button id="bg-toggle" class="btn-secondary w-full">Background</button>
+      </div>
+
+      <!-- Right sidebar - Transform controls -->
+      <div class="absolute right-4 top-32 panel px-4 py-3 space-y-2 z-10">
+        <div class="text-sm font-semibold mb-2">Transform</div>
+        <button id="center-btn" class="btn-secondary w-full">Center</button>
+        <button id="origin-btn" class="btn-secondary w-full">To Origin</button>
+        <button id="orient-btn" class="btn-secondary w-full">Orient Z-Up</button>
+        <button id="unit-toggle" class="btn-secondary w-full">MM</button>
+      </div>
+
+      <!-- Bottom info panel -->
+      <div id="info-panel" class="absolute bottom-4 left-4 panel px-4 py-3 hidden z-10">
+        <div class="text-sm font-semibold mb-2">Model Info</div>
+        <div class="text-xs space-y-1">
+          <div>Vertices: <span id="model-vertices" class="font-mono">0</span></div>
+          <div>Faces: <span id="model-faces" class="font-mono">0</span></div>
+          <div>Size: <span id="model-size" class="font-mono">0 × 0 × 0 mm</span></div>
+        </div>
+      </div>
+
+      <!-- Instructions overlay (shown when no model loaded) -->
+      <div id="instructions" class="absolute inset-0 flex items-center justify-center pointer-events-none z-5">
+        <div class="panel px-8 py-6 text-center">
+          <svg class="w-16 h-16 mx-auto mb-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+          </svg>
+          <h2 class="text-lg font-semibold mb-2">Drop STL file here</h2>
+          <p class="text-sm text-gray-400">or click Upload to browse</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
